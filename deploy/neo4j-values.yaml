@@ -1,0 +1,14 @@
+neo4j:
+  name: graphrag-neo4j
+  edition: community
+  acceptLicenseAgreement: "yes"
+  password: password
+  resources:
+    cpu: "1"
+    memory: "2Gi"
+  volumes:
+    data:
+      mode: defaultStorageClass
+      defaultStorageClass:
+        requests:
+          storage: 10Gi

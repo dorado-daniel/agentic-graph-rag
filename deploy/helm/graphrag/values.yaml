@@ -1,0 +1,18 @@
+# Override subchart values here.
+# See deploy/helm/ingest-agent/values.yaml and query-agent/values.yaml for defaults.
+
+ingest-agent:
+  replicaCount: 1
+  env:
+    GRAPHRAG_NEO4J_URI: bolt://graphrag-neo4j:7687
+    GRAPHRAG_NEO4J_USER: neo4j
+    GRAPHRAG_NEO4J_PASSWORD: password
+    GRAPHRAG_OLLAMA_BASE_URL: http://ollama:11434
+
+query-agent:
+  replicaCount: 1
+  env:
+    GRAPHRAG_NEO4J_URI: bolt://graphrag-neo4j:7687
+    GRAPHRAG_NEO4J_USER: neo4j
+    GRAPHRAG_NEO4J_PASSWORD: password
+    GRAPHRAG_OLLAMA_BASE_URL: http://ollama:11434

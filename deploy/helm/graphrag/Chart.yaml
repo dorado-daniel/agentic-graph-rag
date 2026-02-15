@@ -1,0 +1,14 @@
+apiVersion: v2
+name: graphrag
+description: GraphRAG umbrella chart – deploys ingest-agent and query-agent
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+
+dependencies:
+  - name: ingest-agent
+    version: "0.1.0"
+    repository: "file://../ingest-agent"
+  - name: query-agent
+    version: "0.1.0"
+    repository: "file://../query-agent"

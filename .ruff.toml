@@ -1,0 +1,14 @@
+target-version = "py312"
+line-length = 100
+
+src = [
+    "packages/core/src",
+    "apps/ingest_agent/src",
+    "apps/query_agent/src",
+]
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[format]
+quote-style = "double"

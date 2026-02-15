@@ -1,0 +1,78 @@
+services:
+  neo4j:
+    image: neo4j:5-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/password
+      NEO4J_PLUGINS: '[]'
+    volumes:
+      - neo4j_data:/data
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "password", "RETURN 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  ingest-agent:
+    build:
+      context: ../
+      dockerfile: apps/ingest_agent/Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      GRAPHRAG_NEO4J_URI: bolt://neo4j:7687
+      GRAPHRAG_NEO4J_USER: neo4j
+      GRAPHRAG_NEO4J_PASSWORD: password
+      GRAPHRAG_OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ../sample_docs:/data/docs:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  query-agent:
+    build:
+      context: ../
+      dockerfile: apps/query_agent/Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      GRAPHRAG_NEO4J_URI: bolt://neo4j:7687
+      GRAPHRAG_NEO4J_USER: neo4j
+      GRAPHRAG_NEO4J_PASSWORD: password
+      GRAPHRAG_OLLAMA_BASE_URL: http://ollama:11434
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  neo4j_data:
+  ollama_data:

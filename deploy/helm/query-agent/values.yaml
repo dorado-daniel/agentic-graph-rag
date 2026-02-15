@@ -1,0 +1,29 @@
+replicaCount: 1
+
+image:
+  repository: query-agent
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8002
+
+env:
+  GRAPHRAG_NEO4J_URI: bolt://graphrag-neo4j:7687
+  GRAPHRAG_NEO4J_USER: neo4j
+  GRAPHRAG_NEO4J_PASSWORD: password
+  GRAPHRAG_OLLAMA_BASE_URL: http://ollama:11434
+
+resources:
+  requests:
+    cpu: "250m"
+    memory: "256Mi"
+  limits:
+    cpu: "1"
+    memory: "512Mi"
+
+healthcheck:
+  path: /healthz
+  initialDelaySeconds: 10
+  periodSeconds: 15
